@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06251b">
+<meta name="format-detection" content="telephone=no">
+<title>网络连接中断 · You are offline</title>
+<meta name="description" content="网络连接已中断，请检查您的网络设置。 You appear to be offline.">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  /* 本页专属：网络状态指示灯 */
+  .status {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 18px; padding: 8px 16px;
+    border-radius: 999px; font-size: 13.5px; font-weight: 600;
+    border: 1px solid var(--stroke); background: rgba(134,239,172,.08);
+    color: var(--g-200);
+  }
+  .status .dot {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: #f87171; box-shadow: 0 0 0 0 rgba(248,113,113,.6);
+    animation: pulse 1.6s ease-out infinite;
+  }
+  .status.online .dot { background: var(--g-400); animation-name: pulse-green; }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(248,113,113,.55); }
+    100% { box-shadow: 0 0 0 12px rgba(248,113,113,0); }
+  }
+  @keyframes pulse-green {
+    0% { box-shadow: 0 0 0 0 rgba(34,197,94,.55); }
+    100% { box-shadow: 0 0 0 12px rgba(34,197,94,0); }
+  }
+</style>
+</head>
+<body>
+  <!-- 动画背景 -->
+  <div class="bg"></div>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+
+  <main class="card">
+    <div class="badge" aria-hidden="true">
+      <!-- WiFi 断开图标 -->
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12.5a10 10 0 0 1 14 0"/>
+        <path d="M8.5 16a5 5 0 0 1 7 0"/>
+        <path d="M12 19.5h.01"/>
+        <path d="m3 3 18 18"/>
+      </svg>
+    </div>
+
+    <h1 class="title">网络连接中断<span class="en">You are offline</span></h1>
+
+    <p class="desc">
+      无法连接到服务器，请检查您的网络设置后重新尝试。
+      <span class="en">We couldn't reach the server. Please check your network connection and try again.</span>
+    </p>
+
+    <div class="progress" aria-hidden="true"><i></i></div>
+
+    <span class="status" id="status"><span class="dot"></span><span id="statusText">检测中… Detecting…</span></span>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="javascript:location.reload()">重新连接 · Reconnect</a>
+      <a class="btn btn-ghost" href="./">返回首页 · Home</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span class="code">Offline</span> · No internet connection
+  </footer>
+
+  <script>
+    // 零依赖网络状态检测：恢复联网后可选自动刷新
+    (function () {
+      var box = document.getElementById('status');
+      var txt = document.getElementById('statusText');
+      function render() {
+        if (navigator.onLine) {
+          box.classList.add('online');
+          txt.textContent = '网络已恢复 · Back online';
+        } else {
+          box.classList.remove('online');
+          txt.textContent = '仍未连接 · Still offline';
+        }
+      }
+      window.addEventListener('online', render);
+      window.addEventListener('offline', render);
+      render();
+      // 恢复联网后 1.2 秒自动刷新页面
+      window.addEventListener('online', function () {
+        setTimeout(function () { location.reload(); }, 1200);
+      });
+    })();
+  </script>
+</body>
+</html>

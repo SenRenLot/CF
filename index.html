@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06251b">
+<meta name="format-detection" content="telephone=no">
+<title>系统维护中 · Under Maintenance</title>
+<meta name="description" content="系统正在维护升级中，请稍后再试。 The system is currently under maintenance.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <!-- 动画背景 -->
+  <div class="bg"></div>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+
+  <main class="card">
+    <div class="badge" aria-hidden="true">
+      <!-- 齿轮 / 维护图标 -->
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+           stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3.2"/>
+        <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.11-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.55-1.11 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>
+      </svg>
+    </div>
+
+    <h1 class="title">系统维护中<span class="en">Under Maintenance</span></h1>
+
+    <p class="desc">
+      我们正在进行服务升级，预计稍后恢复，感谢您的耐心等待。
+      <span class="en">We are upgrading our services and will be back online shortly. Thank you for your patience.</span>
+    </p>
+
+    <div class="progress" aria-hidden="true"><i></i></div>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="javascript:location.reload()">刷新重试 · Retry</a>
+      <a class="btn btn-ghost" href="./">返回首页 · Home</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span class="code">Status 503</span> · Service Temporarily Unavailable
+  </footer>
+</body>
+</html>

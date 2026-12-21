@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06251b">
+<meta name="format-detection" content="telephone=no">
+<title>服务不可用 · 503 Service Unavailable</title>
+<meta name="description" content="服务暂时不可用，系统正在维护中。 Service temporarily unavailable.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <!-- 动画背景 -->
+  <div class="bg"></div>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+
+  <main class="card">
+    <div class="code-big" aria-hidden="true">503</div>
+
+    <div class="badge" aria-hidden="true">
+      <!-- 插头断开 / 停用图标 -->
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 2v6"/><path d="M15 2v6"/>
+        <path d="M6 8h12v3a6 6 0 0 1-6 6 6 6 0 0 1-6-6Z"/>
+        <path d="M12 17v5"/>
+      </svg>
+    </div>
+
+    <h1 class="title">服务暂时不可用<span class="en">Service Unavailable</span></h1>
+
+    <p class="desc">
+      系统正在维护或访问量过大，服务暂时无法响应，敬请稍后再试。
+      <span class="en">The service is temporarily unavailable due to maintenance or heavy load. Please try again shortly.</span>
+    </p>
+
+    <div class="progress" aria-hidden="true"><i></i></div>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="javascript:location.reload()">刷新重试 · Retry</a>
+      <a class="btn btn-ghost" href="./">返回首页 · Home</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span class="code">Status 503</span> · Service Temporarily Unavailable
+  </footer>
+</body>
+</html>

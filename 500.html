@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06251b">
+<meta name="format-detection" content="telephone=no">
+<title>服务器错误 · 500 Internal Server Error</title>
+<meta name="description" content="服务器遇到内部错误，请稍后重试。 The server encountered an internal error.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <!-- 动画背景 -->
+  <div class="bg"></div>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+
+  <main class="card">
+    <div class="code-big" aria-hidden="true">500</div>
+
+    <div class="badge" aria-hidden="true">
+      <!-- 警告图标 -->
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10.3 3.7 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.7a2 2 0 0 0-3.4 0Z"/>
+        <path d="M12 9v4"/><path d="M12 17h.01"/>
+      </svg>
+    </div>
+
+    <h1 class="title">服务器内部错误<span class="en">Internal Server Error</span></h1>
+
+    <p class="desc">
+      抱歉，服务器遇到了一些问题，暂时无法完成您的请求，请稍后重试。
+      <span class="en">Sorry, the server encountered an unexpected condition. Please try again later.</span>
+    </p>
+
+    <div class="progress" aria-hidden="true"><i></i></div>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="javascript:location.reload()">刷新重试 · Retry</a>
+      <a class="btn btn-ghost" href="./">返回首页 · Home</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span class="code">Error 500</span> · Internal Server Error
+  </footer>
+</body>
+</html>
